@@ -1,36 +1,47 @@
-_BayesCode_ requires a tree and an alignment file to run.
+At this step, you may have to chose between either a blue or a red pill :pill:.
 
-### 1. Alignment file
-Your alignment file must follow the Phylip format.
-In addition, the number of bases should be a multiple of 3 (as it will be interpreted as codons).
-For example, the following file would be a valid alignment for _BayesCode_ (`nodemutsel` or `mutselomega`):
+With the blue pill, simply install the `bayescode` conda package from the channel `bioconda`.
+Or chose the red pill and install the requirements and compile the C++ code for *BayesCode* in your Debian based OS.
 
-```phylip
-8 6
-S0      TCCTGA
-S1      AATAGT
-S2      GGATTT
-S3      AATTCA
-S4      CGAAGG
-S5      AACGCT
-S6      ACGAGT
-S7      AATATT
-```
-A python3 script to convert Fasta to Phylip is available:
+Blue pill is preferred is you want minimal conflict with your local system.
+Red pill method is preferred if you plan to tinker with the code.
+The two pills are mutually not exclusive, no overdose had ever been observed (though no statistical study had been performed).
+
+### 1. Blue pill with conda
+The precompiled binaries for `nodemutsel`, `readnodemutsel`, `mutselomega`, `readmutselomega` and python scripts are available as the `bayescode` conda package from the channel `bioconda` ([anaconda.org/bioconda/bayescode](https://anaconda.org/bioconda/bayescode)).
+
 ```bash
-python3 fasta_to_ali.py --input ENSG00000000457_SCYL3_NT.fasta --output ENSG00000000457_SCYL3_NT.phy
+conda install -c conda-forge -c bioconda bayescode
+```
+You can then go to the section [Format your data](#format-your-data).
+
+### 2. Red pill and compile code
+Requirements to compile _BayesCode_ are a C++ compiler (`clang` or `g++`), `make` and `cmake`:
+```bash
+sudo apt install make cmake clang
+```
+To get and build _BayesCode_:
+```bash
+git clone https://github.com/ThibaultLatrille/bayescode
+cd bayescode
+make tiny
 ```
 
-### 2. Tree file
-Your tree file must follow the newick format.
-The tree does not need to have branch lengths.
-In addition, the leaves of the tree should have the same names as the sequences in your alignment file.
-For example, the following file would be a valid tree file for _BayesCode_ matching the alignment file above:
+To check that everything ran well, look into the `bin`  folder to see if executables are present:
+* `nodemutsel`
+* `readnodemutsel`
+* `mutselomega`
+* `readmutselomega`
 
-```newick
-((((((((S0,S1),(S2,S3)),(S4,S5),(S6,S7))),(S8,S9),(S10,S11)),(S12,S13),(S14,S15))))
+To update to the latest version of _BayesCode_ simply run:
+```bash
+git pull
+make clean
+make tiny
 ```
 
-### 3. Example files
-The `data` folder in the _BayesCode_ root folder contains examples of data files usable with _BayesCode_.
-The whole folder can be downloaded here: [github.com/ThibaultLatrille/bayescode/releases/download/v1.1.6/data.zip](https://github.com/ThibaultLatrille/bayescode/releases/download/v1.1.6/data.zip).
+**Optional**: to compile the whole _BayesCode_ suite, a compatible MPI compiler is required
+```bash
+sudo apt install openmpi-bin openmpi-common libopenmpi-dev
+make release
+```
