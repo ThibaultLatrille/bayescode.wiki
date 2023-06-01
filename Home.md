@@ -5,25 +5,10 @@
 [![codecov](https://codecov.io/gh/bayesiancook/bayescode/branch/dev/graph/badge.svg)](https://codecov.io/gh/bayesiancook/bayescode)
 
 ## Contents
-- [Installation](#installation)
-  1. Blue pill with conda
-  2. Red pill and compile code
-- [Format your data](#format-your-data)
-  1. Alignment file
-  2. Tree file
-  3. Example files
-- [Run BayesCode](#run-bayescode)
-- [Site-specific rate of evolution](#site-specific-rate-of-evolution)
-  1. Mutation-selection codon models (ω<sub>0</sub> and S<sub>0</sub>)
-  2. Classical codon models (ω)
-  3. Mutation-selection codon models with a multiplicative factor (ω<sub>∗</sub>)
-  4. Options for `mutselomega` and `readmutselomega`
-- [Inferring long-term effective population size](#inferring-long-term-effective-population-size)
-  1. Including life-history traits
-  2. Including fossil calibration
-  3. Read annotated trees
-  4. Read covariance matrix
-  5. Fitness profiles
-  6. Options for `nodemutsel` and `readnodemutsel`
-- [Citations](#citations)
-- [Authors](#authors) 
+- [Installation](https://github.com/ThibaultLatrille/bayescode/wiki/1.-installation)
+- [Format your data](https://github.com/ThibaultLatrille/bayescode/wiki/2.-format-your-data)
+- [Run BayesCode](https://github.com/ThibaultLatrille/bayescode/wiki/3.-run-bayescode)
+- [Site-specific rate of evolution](https://github.com/ThibaultLatrille/bayescode/wiki/4.-site-specific-rate-of-evolution)
+- [Inferring long-term effective population size](https://github.com/ThibaultLatrille/bayescode/wiki/5.-inferring-long-term-effective-population-size)
+- [Inferring changes of selective strength along the phylogeny](https://github.com/ThibaultLatrille/bayescode/wiki/6.-inferring-changes-of-selective-strength-along-the-phylogeny)
+- [Citations](https://github.com/ThibaultLatrille/bayescode/wiki/1.-citations)
